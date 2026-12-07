@@ -86,7 +86,7 @@ function move(key, dir) {
   if (i < 0 || j < 0 || j >= o.length) return;
   [o[i], o[j]] = [o[j], o[i]]; setShow({ order: o }); renderShow(); orderCards();
   const again = document.querySelector(`[data-mv="${key}"][data-dir="${dir}"]:not([disabled])`) || document.querySelector(`[data-mv="${key}"]:not([disabled])`);
-  if (again) again.focus();   // keep the keyboard on the row that moved
+  if (again) /** @type {HTMLElement} */(again).focus();   // keep the keyboard on the row that moved
 }
 const flags = { enOn: 'en', zhOn: 'zh', relOn: 'related', exOn: 'examples' };
 document.addEventListener('change', e => { const k = flags[e.target.id]; if (k) { setShow({ [k]: e.target.checked }); renderShow(); } });

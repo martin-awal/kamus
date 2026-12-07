@@ -115,7 +115,7 @@ renderHist();
 const sheet=document.getElementById('sheet'),histBtn=document.getElementById('histBtn');
 let pinned=false,closeT;
 const isOpen=()=>sheet.classList.contains('open');
-function setSheet(open){sheet.classList.toggle('open',open);sheet.inert=!open;sheet.setAttribute('aria-hidden',!open);histBtn.setAttribute('aria-expanded',open);}
+function setSheet(open){sheet.classList.toggle('open',open);sheet.inert=!open;sheet.setAttribute('aria-hidden',String(!open));histBtn.setAttribute('aria-expanded',open);}
 const closeSheet=()=>{pinned=false;setSheet(false);};
 document.getElementById('histTop').onclick=()=>histBtn.click();   // phones: History lives in the header, the bottom bar has no room for page functions
 histBtn.onclick=()=>{if(isOpen()&&!pinned){pinned=true;}else if(isOpen()){closeSheet();}else{pinned=true;setSheet(true);}};
@@ -131,7 +131,7 @@ document.getElementById('hist').addEventListener('keydown',e=>{if((e.key==='Ente
 document.getElementById('hist').addEventListener('click',e=>{const c=e.target.closest('[data-w]');if(!c)return;q.value=c.dataset.w;go(c.dataset.w);if(matchMedia('(max-width:599.98px)').matches)closeSheet();fitIdle();});
 
 // hovering the search bar focuses it and selects the text; leaving it unfocuses
-const dock=document.querySelector('.dock-in');
+const dock=/** @type {HTMLElement} */(document.querySelector('.dock-in'));
 let hovering=false;
 const syncOpen=()=>dock.classList.toggle('open',hovering||dock.matches(':focus-within'));
 dock.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;q.focus();q.select();syncOpen();}});
@@ -218,7 +218,7 @@ tocList.addEventListener('click',e=>{const a=e.target.closest('[data-t]');if(!a)
 tocBtn.onclick=()=>setToc(!tocWrap.classList.contains('open'));
 tocWrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!tocWrap.classList.contains('notoc')){clearTimeout(tocT);setToc(true);}});
 tocWrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){clearTimeout(tocT);tocT=setTimeout(()=>setToc(false),220);}});
-document.addEventListener('click',e=>{if(!tocWrap.contains(e.target))setToc(false);});
+document.addEventListener('click',e=>{if(!tocWrap.contains(/** @type {Node} */(e.target)))setToc(false);});
 
 
 export { TTS_KEY, ENGINES, TTS_DEFAULT, serverUp, noServer, serverProbe, ttsDefault, getTts, getTtsRaw, setTts, toast, curAudio, stopSpeech, browserSpeak, speak, say, ex, snack, KEY, hist, remember, renderHist, sheet, histBtn, pinned, closeT, isOpen, setSheet, closeSheet, dock, hovering, syncOpen, justFocused, goBtn, sug, fitIdle, syncBtn, sugItems, sugActive, sugTok, sugT, hideSuggest, drawSuggest, pickSuggest, tocWrap, tocList, tocBtn, tocT, setToc, buildToc, updateToc, tocPlace };

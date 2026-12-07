@@ -20,7 +20,7 @@ const fmtB=n=>n>=1e9?(n/1e9).toFixed(2)+' GB':n>=1e6?(n/1e6).toFixed(1)+' MB':n>
 async function renderStorage(){
   const box=document.getElementById('storageBox');if(!box||!navigator.storage||!navigator.storage.estimate){if(box)box.innerHTML='<p class="muted">This browser does not report storage use.</p>';return;}
   const z={n:0,bytes:0},safe=p=>p.catch(()=>z);
-  const [est,persisted,cards,look,wav,wd,mt]=await Promise.all([navigator.storage.estimate().catch(()=>({})),(navigator.storage.persisted?navigator.storage.persisted():Promise.resolve(false)).catch(()=>false),
+  const [est,persisted,cards,look,wav,wd,mt]=await Promise.all([/** @type {Promise<any>} */(navigator.storage.estimate().catch(()=>({}))),(navigator.storage.persisted?navigator.storage.persisted():Promise.resolve(false)).catch(()=>false),
     safe(KamusCards.stats()),safe(idb.stats('wiki')),safe(idb.stats('wav')),safe(idb.stats('models',k=>!String(k).startsWith('mt:'))),safe(idb.stats('models',k=>String(k).startsWith('mt:')))]);
   const used=est.usage||0,quota=est.quota||0,appFiles=(est.usageDetails||{}).caches||0;
   const row=(t,d,sz,btn)=>`<div class="st-row"><div class="st-main"><div class="st-t">${t}</div><div class="st-d">${d}</div></div><span class="st-sz">${sz}</span>${btn||''}</div>`;

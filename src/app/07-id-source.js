@@ -41,7 +41,7 @@ function idwiktParse(html,word){
     for(const li of node.children){
       if(li.tagName!=='LI')continue;
       const cite=[...li.querySelectorAll('.citation-whole')].filter(w=>{const y=+(((w.querySelector('.cited-source b')||{}).textContent)||0);return y>=1972;}).map(w=>{const n=w.querySelector('.e-normalization')||w.querySelector('.e-quotation');return n?text(n).replace(/^\[|\]$/g,''):'';}).filter(Boolean).slice(0,2);   // only quotations in the current spelling (1972 on)
-      const c=li.cloneNode(true);c.querySelectorAll('ul,ol,dl,style,sup,.mw-editsection').forEach(n=>n.remove());
+      const c=/** @type {Element} */(li.cloneNode(true));c.querySelectorAll('ul,ol,dl,style,sup,.mw-editsection').forEach(n=>n.remove());
       const parts=c.innerHTML.split(/<br\s*\/?>/i),tmp=document.createElement('div');
       tmp.innerHTML=parts[0];const def=text(tmp).replace(/[:;\s]+$/,'');
       if(!def||/rfdef|memerlukan penerangan/i.test(def))continue;

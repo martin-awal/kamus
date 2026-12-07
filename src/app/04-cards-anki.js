@@ -263,7 +263,7 @@ function renderConn(){   // the chip in the title bar (+ a one-line note, + the 
       <button type="button" class="icon-btn sm" data-chip="export" ${cardList.length?'':'disabled'} title="Export all cards as .apkg" aria-label="Export .apkg"><svg><use href="#i-download"/></svg></button><span class="vdiv"></span>`:'')
     +(!ok&&!checking&&s!=='mobile'?'<button type="button" class="text-btn chip-re" data-chip="reconnect">Reconnect</button>':'')
     +`<button type="button" class="icon-btn sm" data-chip="info" title="Connection details" aria-label="Connection details"><svg><use href="#i-info"/></svg></button></span></span></span>`;
-  if(!ankiChip.classList.contains('open')){ankiChip.style.minWidth='';ankiChip.style.minWidth=ankiChip.firstElementChild.offsetWidth+'px';}   // hover area never shrinks below the collapsed pill (no flicker when the open pill is narrower)
+  if(!ankiChip.classList.contains('open')){ankiChip.style.minWidth='';ankiChip.style.minWidth=/** @type {HTMLElement} */(ankiChip.firstElementChild).offsetWidth+'px';}   // hover area never shrinks below the collapsed pill (no flicker when the open pill is narrower)
   document.getElementById('ankiNote').innerHTML=!ok&&!checking?`<div class="snack">${ico('warn')}<span>Anki is not connected. Your cards are saved here; open ⓘ in the title bar to connect.</span></div>`:'';
   if(ankiDlg.open)renderAnkiDialog();
 }

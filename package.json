@@ -8,7 +8,7 @@
     "test:ui": "playwright test",
     "test:e2e": "node tests/e2e/static-site.e2e.js && node tests/e2e/learn.e2e.js",
     "lint": "eslint .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.app.json",
     "build": "node scripts/clean_assets.js && vite build",
     "dev": "vite"
   },

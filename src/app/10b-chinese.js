@@ -51,7 +51,7 @@ function zhParse(html) {
     if (node.tagName !== 'OL' || skip) continue;
     for (const li of node.children) {
       if (li.tagName !== 'LI') continue;
-      const c = li.cloneNode(true); c.querySelectorAll('ul,ol,dl,sup,style,.mw-editsection').forEach(n => n.remove());
+      const c = /** @type {Element} */(li.cloneNode(true)); c.querySelectorAll('ul,ol,dl,sup,style,.mw-editsection').forEach(n => n.remove());
       const gloss = text(c).replace(/[，,;；。\s]+$/, '');
       if (gloss) senses.push({ pos, gloss });
     }

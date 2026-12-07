@@ -35,7 +35,7 @@ function handleSyncHash(){
   const raw=location.hash;history.replaceState(null,'',location.pathname+'#settings');route();   // the config does not stay in the address bar
   try{confirmSyncImport(KamusSync.fromShared(raw));}catch(err){toast(err.message);}
 }
-const scanDlg=document.getElementById('syncScanDlg'),scanVid=document.getElementById('syncScanVid');let scanStream=null,scanOn=false;
+const scanDlg=document.getElementById('syncScanDlg'),scanVid=/** @type {HTMLVideoElement} */(document.getElementById('syncScanVid'));let scanStream=null,scanOn=false;
 function stopSyncScan(){scanOn=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}scanVid.srcObject=null;}
 async function startSyncScan(){
   const msg=document.getElementById('syncScanMsg');if(!scanDlg.open)scanDlg.showModal();
