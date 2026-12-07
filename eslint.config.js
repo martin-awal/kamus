@@ -1,5 +1,5 @@
-// ESLint (flat config). The app's scripts are plain browser scripts that share globals through window.*; index.html's inline script is
-// not linted yet (plan step 13 splits it into modules first).
+// ESLint (flat config). The app's scripts are plain browser scripts that share globals through window.*; the app modules in src/app
+// are linted too (see the src/app block below).
 const js = require('@eslint/js'), globals = require('globals');
 const appGlobals = Object.fromEntries(['KamusCards', 'KamusSync', 'KamusStem', 'KamusSrs', 'KamusLearn', 'KamusApkg', 'KamusTheme', 'KAMUS_CORE', 'KAMUS_MALAY', 'KAMUS_DRILLS', 'KAMUS_AFFIXES',
   'firebase', 'initSqlJs', 'JSZip', 'qrcode', 'jsQR',
