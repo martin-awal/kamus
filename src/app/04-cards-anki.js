@@ -1,7 +1,10 @@
 // Kamus app module 04-cards-anki. Split from the old inline script: top-level names are exported, and also published on window
 // through bridge() for code that is not a module yet (learn.js, tests) and for references to modules that load later.
-/* global ankiFocusIds:writable, autoFill, cleanIpa, getShow, mineLoad, openEditCard, pushEditToAnki, pushNoteUpdate, renderMine, trHint, trT:writable, wavEncode, wdHasModel, webSynth, webWavBase64 */   // from later modules, or assigned here: reached through the window bridge
+/* global ankiFocusIds:writable, autoFill, mineLoad, openEditCard, pushEditToAnki, pushNoteUpdate, renderMine, trHint, trT:writable */   // from later modules, or assigned here: reached through the window bridge
 import { bridge } from './bridge.js';
+import { cleanIpa } from './09-wiktionary.js';
+import { getShow } from './10b-chinese.js';
+import { wavEncode, wdHasModel, webSynth, webWavBase64 } from './11-wikidepia-web.js';
 import { esc, ico, out } from './01-core.js';
 import { getTts, noServer, say, speak, toast } from './02-speech-history-toc.js';
 import { openQuick, shortGloss } from './03-quicklook.js';

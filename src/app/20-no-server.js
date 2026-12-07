@@ -1,7 +1,7 @@
 // Kamus app module 20-no-server. Split from the old inline script: top-level names are exported, and also published on window
 // through bridge() for code that is not a module yet (learn.js, tests) and for references to modules that load later.
-/* global renderTts */   // from later modules, or assigned here: reached through the window bridge
 import { bridge } from './bridge.js';
+import { renderTts } from './21-settings.js';
 import { noServer } from './02-speech-history-toc.js';
 import { getIdSrc, setIdSrc } from './07-id-source.js';
 import { renderTr } from './15-translation.js';

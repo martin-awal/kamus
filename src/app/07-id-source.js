@@ -1,7 +1,7 @@
 // Kamus app module 07-id-source. Split from the old inline script: top-level names are exported, and also published on window
 // through bridge() for code that is not a module yet (learn.js, tests) and for references to modules that load later.
-/* global cleanIpa, fetchJSON */   // from later modules, or assigned here: reached through the window bridge
 import { bridge } from './bridge.js';
+import { cleanIpa, fetchJSON } from './09-wiktionary.js';
 import { getJSON, kcache } from './03-quicklook.js';
 import { capFirst } from './04-cards-anki.js';
 import { idb } from './05-idb.js';

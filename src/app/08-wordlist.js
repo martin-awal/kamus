@@ -1,7 +1,8 @@
 // Kamus app module 08-wordlist. Split from the old inline script: top-level names are exported, and also published on window
 // through bridge() for code that is not a module yet (learn.js, tests) and for references to modules that load later.
-/* global fetchJSON, renderStorage */   // from later modules, or assigned here: reached through the window bridge
+/* global renderStorage */   // from later modules, or assigned here: reached through the window bridge
 import { bridge } from './bridge.js';
+import { fetchJSON } from './09-wiktionary.js';
 import { idb } from './05-idb.js';
 bridge({
   WL_KEY: [() => WL_KEY],

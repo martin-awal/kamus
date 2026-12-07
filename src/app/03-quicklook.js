@@ -1,7 +1,8 @@
 // Kamus app module 03-quicklook. Split from the old inline script: top-level names are exported, and also published on window
 // through bridge() for code that is not a module yet (learn.js, tests) and for references to modules that load later.
-/* global closeCard, getIdSrc, go, idLabel, kbbiData, trText, wikiLookup */   // from later modules, or assigned here: reached through the window bridge
+/* global closeCard, getIdSrc, go, idLabel, kbbiData, trText */   // from later modules, or assigned here: reached through the window bridge
 import { bridge } from './bridge.js';
+import { wikiLookup } from './09-wiktionary.js';
 import { esc, ico, q } from './01-core.js';
 import { fitIdle, say, speak, syncBtn } from './02-speech-history-toc.js';
 bridge({
