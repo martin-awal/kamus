@@ -9,7 +9,7 @@ bridge({
   ico: [() => ico]
 });
 
-const out=document.getElementById('out'),q=document.getElementById('q'),pg=document.getElementById('pg');
+const out=/** @type {HTMLElement} */(document.getElementById('out')),q=/** @type {HTMLInputElement} */(document.getElementById('q')),pg=/** @type {HTMLElement} */(document.getElementById('pg'));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ico=n=>`<svg><use href="#i-${n}"/></svg>`;
 

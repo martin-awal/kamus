@@ -1,0 +1,1 @@
+{ "extends": "./tsconfig.json", "include": ["src/app/**/*.js", "types/globals.d.ts", "types/app-globals.d.ts"] }
